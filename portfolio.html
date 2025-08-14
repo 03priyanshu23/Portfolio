@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Priyanshu Dahiya - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+        }
+        header {
+            background: linear-gradient(90deg, #4a90e2 60%, #357abd 100%);
+            color: #fff;
+            padding: 2.5rem 1rem 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(74,144,226,0.12);
+            position: relative;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        header button {
+            background: #fff;
+            color: #4a90e2;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(74,144,226,0.12);
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        header button:hover {
+            background: #357abd;
+            color: #fff;
+        }
+        section {
+            max-width: 750px;
+            margin: 2rem auto;
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 24px rgba(74,144,226,0.10);
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        h2 {
+            color: #357abd;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-left: 4px solid #4a90e2;
+            padding-left: 0.7rem;
+        }
+        .skills, .projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .skill, .project {
+            background: linear-gradient(90deg, #eaf6ff 80%, #f7fbff 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            flex: 1 1 45%;
+            box-shadow: 0 2px 8px rgba(74,144,226,0.07);
+            transition: transform 0.2s;
+        }
+        .skill:hover, .project:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 6px 16px rgba(74,144,226,0.13);
+        }
+        .project strong {
+            font-size: 1.1rem;
+            color: #4a90e2;
+        }
+        .project button {
+            margin-top: 0.7rem;
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        .project button:hover {
+            background: #357abd;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.7rem;
+            margin: 0.7rem 0;
+            border-radius: 6px;
+            border: 1px solid #b3d1f3;
+            font-size: 1rem;
+            background: #f7fbff;
+        }
+        .contact-form button {
+            background: linear-gradient(90deg, #4a90e2 80%, #357abd 100%);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+        .contact-form button:hover { background: #357abd; }
+        .response { color: #357abd; margin-top: 1rem; font-weight: 500;}
+        @media (max-width: 600px) {
+            section { padding: 1.2rem; }
+            .skills, .projects { flex-direction: column; }
+            .skill, .project { flex: 1 1 100%; }
+        }
+        /* Decorative accent */
+        .accent {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .accent svg {
+            width: 100%; height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="accent">
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0,0 Q50,40 100,0 L100,20 L0,20 Z" fill="#fff" opacity="0.13"/>
+            </svg>
+        </div>
+        <h1>Priyanshu Dahiya</h1>
+        <p>Recent Computer Applications Graduate | Aspiring Master's Student</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>
+            I am a final-year Bachelor of Computer Applications (BCA) student with a strong passion for technology and research. Driven by curiosity and a commitment to academic excellence, I am actively applying for Master's programs in Canada to further my knowledge in Computer Science and Artificial Intelligence.
+        </p>
+        <ul style="margin-top:1rem; color:#357abd; font-weight:500;">
+            <li>Current BCA Aggregate: 65% (up to 5th semester)</li>
+            <li>10th Standard Marks: 72%, 12th Standard Marks: 68%</li>
+            <li>Active Member of Tech & Research Clubs</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Skills</h2>
+        <div class="skills">
+            <div class="skill">Programming: Python, JavaScript, C++</div>
+            <div class="skill">Web Development: HTML, CSS, React</div>
+            <div class="skill">Data Analysis: Pandas, NumPy, Data Visualization</div>
+            <div class="skill">AI/ML Fundamentals & Research</div>
+            <div class="skill">Team Leadership & Collaboration</div>
+            <div class="skill">Problem Solving & Critical Thinking</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="project">
+                <strong>Student Research Portal</strong>
+                <p>Developed a web application using modern frameworks to connect students with faculty research mentors, fostering academic collaboration.</p>
+                <button onclick="alert('Demo not available yet!')">View Demo</button>
+            </div>
+            <div class="project">
+                <strong>Data Visualization Dashboard</strong>
+                <p>Designed and implemented an interactive dashboard for academic data analysis, enabling faculty to make data-driven decisions.</p>
+                <button onclick="alert('Demo not available yet!')">View Demo</button>
+            </div>
+            <div class="project">
+                <strong>Community Outreach Initiative</strong>
+                <p>Led a team to organize and execute STEM workshops for local schools, inspiring future scientists and engineers through hands-on activities.</p>
+                <button onclick="alert('Demo not available yet!')">View Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Application Status</h2>
+        <p>I am currently in the process of applying to Master's programs for the **January 2026 (Winter) intake** at the following Canadian universities:</p>
+        <ul style="margin-top:1rem; color:#357abd; font-weight:500;">
+            <li>University of Waterloo</li>
+            <li>University of Ottawa</li>
+            <li>Western University</li>
+        </ul>
+        <p style="margin-top:1rem;">My IELTS exam is scheduled for July 5th, and I will be submitting my official scores and final 6th semester transcripts as soon as they become available.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form class="contact-form" onsubmit="return sendMessage(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+            <div class="response" id="response"></div>
+        </form>
+    </section>
+
+    <script>
+        function sendMessage(event) {
+            event.preventDefault();
+            document.getElementById('response').textContent = "Thank you for reaching out! I'll get back to you soon.";
+            event.target.reset();
+            return false;
+        }
+    </script>
+</body>
+</html>

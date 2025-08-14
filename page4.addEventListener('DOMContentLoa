@@ -1,0 +1,156 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // ---- To-do List Functionality ----
+    const todoContainer = document.getElementById('todo-container');
+    const todoInput = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+
+    window.toggleTodo = () => {
+        todoContainer.classList.toggle('hidden');
+    };
+
+    todoInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && todoInput.value.trim() !== '') {
+            const todoText = todoInput.value.trim();
+            addTodoItem(todoText);
+            todoInput.value = '';
+        }
+    });
+
+    function addTodoItem(text) {
+        const li = document.createElement('li');
+        li.className = 'todo-item';
+        li.innerHTML = `<span>${text}</span> <button class="delete-btn">Delete</button>`;
+        todoList.appendChild(li);
+
+        li.querySelector('.delete-btn').addEventListener('click', () => {
+            li.remove();
+        });
+    }
+
+    // ---- Chatbot Functionality ----
+    const chatIcon = document.getElementById('chat-icon');
+    const chatContainer = document.getElementById('chat-container');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatBox = document.getElementById('chat-box');
+
+    window.toggleChat = () => {
+        chatContainer.classList.toggle('hidden');
+    };
+
+    sendBtn.addEventListener('click', () => {
+        sendMessage();
+    });
+
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    function sendMessage() {
+        const userMessage = chatInput.value.trim();
+        if (userMessage === '') return;
+
+        // Display user message
+        displayMessage(userMessage, 'right');
+        chatInput.value = '';
+
+        // Simulate a bot response
+        setTimeout(() => {
+            const botResponse = "This is a placeholder bot response. I'm here to help you study!";
+            displayMessage(botResponse, 'left');
+        }, 1000);
+    }
+
+    function displayMessage(text, side) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${side}`;
+        messageDiv.textContent = text;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // ---- Dictionary Pop-up Functionality ----
+    const dictionaryPopup = document.getElementById('dictionaryPopup');
+    const dictionaryInput = document.getElementById('dictionary-input');
+    const dictionaryChatBox = document.getElementById('dictionary-chat-box');
+    const dictionarySendBtn = document.getElementById('dictionary-send-btn');
+
+    window.toggleDictionary = () => {
+        dictionaryPopup.classList.toggle('hidden');
+    };
+
+    dictionarySendBtn.addEventListener('click', () => {
+        searchWord();
+    });
+
+    dictionaryInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            searchWord();
+        }
+    });
+
+    function searchWord() {
+        const word = dictionaryInput.value.trim();
+        if (word === '') return;
+
+        // Simulate a response
+        displayDictionaryMessage(`Searching for: ${word}`, 'right');
+        dictionaryInput.value = '';
+
+        setTimeout(() => {
+            const definition = `Definition for '${word}': A placeholder definition.`;
+            displayDictionaryMessage(definition, 'left');
+        }, 1000);
+    }
+
+    function displayDictionaryMessage(text, side) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${side}`;
+        messageDiv.textContent = text;
+        dictionaryChatBox.appendChild(messageDiv);
+        dictionaryChatBox.scrollTop = dictionaryChatBox.scrollHeight;
+    }
+
+    // ---- Dynamic Subject Flashcards ----
+    const flashcardsContainer = document.getElementById('flashcards-container');
+    const addSubjectBtn = document.getElementById('add-subject-btn');
+    let subjectCount = 0;
+
+    addSubjectBtn.addEventListener('click', () => {
+        addSubjectFlashcard();
+    });
+
+    function addSubjectFlashcard() {
+        subjectCount++;
+        const subjectName = `Subject ${subjectCount}`;
+
+        const flashcardDiv = document.createElement('div');
+        flashcardDiv.className = 'flashcard';
+        flashcardDiv.innerHTML = `
+            <div class="flashcard-content">
+                <button class="edit-subject-btn">✎</button>
+                <h3 class="subject-heading">${subjectName}</h3>
+            </div>
+        `;
+        flashcardsContainer.appendChild(flashcardDiv);
+
+        flashcardDiv.querySelector('.edit-subject-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            editSubjectName(flashcardDiv.querySelector('.subject-heading'));
+        });
+
+        flashcardDiv.querySelector('.subject-heading').addEventListener('click', () => {
+            window.location.href = 'page5.html';
+        });
+    }
+
+    function editSubjectName(headingElement) {
+        const currentName = headingElement.textContent;
+        const newName = prompt("Edit subject name:", currentName);
+        if (newName !== null && newName.trim() !== '') {
+            headingElement.textContent = newName.trim();
+        }
+    }
+});

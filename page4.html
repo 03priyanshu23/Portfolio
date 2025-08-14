@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiftstudy.ai</title>
+    <link rel="stylesheet" href="page4.css">
+</head>
+<body>
+    <h1 class="brand-name">Swiftstudy.ai</h1>
+
+    <div class="side-bar">
+        <div class="side-icon home" onclick="window.location.href='page4.html';">
+            <span>HOME</span>
+        </div>
+
+        <div class="side-icon to-dolist" onclick="toggleTodo()">
+            <span>TO-DO</span>
+        </div>
+        
+        <div class="side-icon dictionary-icon" onclick="toggleDictionary()">
+            <span>Data Chat</span>
+        </div>
+        
+        <div class="side-icon syllabus" onclick="window.location.href='syllabus.html';" >
+            <span>SYLLABUS</span>
+        </div>
+
+        <div class="side-icon profile" onclick="window.location.href='profile.html';">
+            <span>PROFILE</span>
+        </div>
+    </div>
+
+    <span class="greeting">Welcome Learner....</span>
+
+    <div class="subject-container">
+        <hr>
+        <div class="flashcards-container" id="flashcards-container">
+            </div>
+        <button id="add-subject-btn" class="add-subject-btn">Add New Subject</button>
+    </div>
+
+    <div class="todo-container hidden" id="todo-container">
+        <button class="close-btn" onclick="toggleTodo()">&times;</button>
+        <h2 class="todo-header">To-do</h2>
+        <input type="text" id="todo-input" class="todo-input" placeholder="Add new task...">
+        <ul id="todo-list" class="todo-list"></ul>
+    </div>
+
+    <div id="dictionaryPopup" class="dictionary-popup hidden">
+        <button class="close-btn" onclick="toggleDictionary()">✖</button>
+        <h2 class="dictionary-header">Chat with PDF</h2>
+        <div class="chat-box" id="dictionary-chat-box"></div>
+        <div class="input-container">
+            <input type="text" id="dictionary-input" placeholder="Enter a word...">
+            <button id="dictionary-send-btn">Search</button>
+        </div>
+    </div>
+    
+    <div id="chat-icon" onclick="toggleChat()">💬</div>
+
+    <div id="chat-container" class="hidden">
+        <div class="chat-header">
+            <span>Knowledge Bot</span>
+            <button id="close-chat" onclick="toggleChat()">✖</button>
+        </div>
+        <div class="chat-box" id="chat-box"></div>
+        <div class="input-container">
+            <input type="text" id="chat-input" placeholder="Type a message...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+    
+    <div id="notepad" onclick="window.location.href='dict.html';">📖</div>
+
+    <script src="page4.js"></script>
+</body>
+</html>
